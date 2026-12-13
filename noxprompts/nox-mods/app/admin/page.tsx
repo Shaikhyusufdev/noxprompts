@@ -62,11 +62,13 @@ export default function Admin() {
   const [busy, setBusy] = useState("");
   async function upload(files: FileList | File[], k: "icon_url" | "screenshots") {
     setBusy(k);
+    const { data } = await db.auth.getSession();
     for (const file of Array.from(files)) {
-      const path = `${crypto.randomUUID()}.${file.type.split("/")[1]}`;
-      const { error } = await db.storage.from("images").upload(path, file);
-      if (error) { setMsg(error.message); break; }
-      const url = db.storage.from("images").getPublicUrl(path).data.publicUrl;
+      const body = new FormData(); body.append("file", file);
+      const r = await fetch("/api/upload", { method: "POST", headers: { Authorization: `Bearer ${data.session?.access_token}` }, body });
+      const j = await r.json().catch(() => ({ error: "Upload failed. Use an image under 3 MB." }));
+      if (!j.url) { setMsg(j.error); break; }
+      const url = j.url;
       setF(p => ({ ...p, [k]: k === "icon_url" ? url : `${p.screenshots}\n${url}`.trim() }));
     }
     setBusy("");

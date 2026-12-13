@@ -64,3 +64,4 @@ h2{font-weight:600}
 .dockbar{display:block;position:fixed;z-index:6;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0f0f2bf2;border-top:1px solid var(--line)}
 .dock{flex-wrap:nowrap;overflow-x:auto}.dock>*{flex:none;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.veil,.ripple{display:none}}
+.toast{position:fixed;z-index:25;left:50%;translate:-50% 0;bottom:20px;width:min(92%,520px);background:#3b1d4ff5;text-align:center}.toast.glass{position:fixed;background:#3b1d4ff5}
