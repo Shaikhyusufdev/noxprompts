@@ -13,7 +13,10 @@ export async function POST(req: Request) {
   if (file.size > 3 * 1024 * 1024) return fail("Image must be smaller than 3 MB.", 400);
   const s3 = new AwsClient({ accessKeyId: S3_KEY, secretAccessKey: S3_SECRET, service: "s3", region: process.env.S3_REGION || "ap-south-noi-1" });
   const url = `https://s3-noi.aces3.ai/noxhub/NOXFLIXLOGO/${crypto.randomUUID()}.${types[file.type]}`;
-  const r = await s3.fetch(url, { method: "PUT", headers: { "Content-Type": file.type }, body: await file.arrayBuffer() });
+  // Sign first, then send the bytes directly so Content-Length is set (AceCloud rejects chunked uploads).
+  const body = Buffer.from(await file.arrayBuffer());
+  const signed = await s3.sign(url, { method: "PUT", headers: { "Content-Type": file.type }, body });
+  const r = await fetch(signed.url, { method: "PUT", headers: signed.headers, body, cache: "no-store" });
   if (!r.ok) return fail(`S3 error ${r.status}: ${(await r.text()).replace(/<[^>]+>/g, " ").slice(0, 160)}`, 502);
   return Response.json({ url });
 }

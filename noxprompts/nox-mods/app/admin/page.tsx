@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/db";
+import { DEFAULT_RULES } from "@/lib/rules";
 import Glide from "@/components/Glide";
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const androids = ["Android 5.0+", "Android 6.0+", "Android 7.0+", "Android 8.0+", "Android 9+", "Android 10+", "Android 11+", "Android 12+", "Android 13+", "Android 14+"];
@@ -85,13 +86,19 @@ export default function Admin() {
     if (j.text) set("full_description", j.text); else setMsg(j.error);
     setBusy("");
   }
+  const [rules, setRules] = useState(DEFAULT_RULES);
+  useEffect(() => { if (user) db.from("site_settings").select("setting_value").eq("setting_key", "ai_rules").maybeSingle().then(({ data }) => data && setRules(data.setting_value)); }, [user?.id]);
+  async function saveRules() {
+    const { error } = await db.from("site_settings").upsert({ setting_key: "ai_rules", setting_value: rules });
+    setMsg(error?.message ?? "AI rules saved");
+  }
   const open = (a?) => { setF(a ? { ...blank, ...Object.fromEntries(Object.entries(a).map(([k, v]) => [k, v ?? ""])), screenshots: a.screenshots?.join("\n") ?? "" } : blank); setTab("Editor"); };
 
   if (!user) return (<form className="glass panel login" onSubmit={login}><h2>Admin login</h2><input name="email" type="email" placeholder="Email" required /><input name="password" type="password" placeholder="Password" required /><button>Log in</button><p>{msg}</p></form>);
   return (<div className="admin">
     <div className="bar"><h2>Admin</h2><button className="ghost" onClick={() => db.auth.signOut()}>Log out</button></div>
     <div className="stats">{[["Apps", apps.length], ["Published", apps.filter(a => a.is_published).length], ["Drafts", apps.filter(a => !a.is_published).length], ["Downloads", apps.reduce((n, a) => n + a.downloads_count, 0)]].map(([k, v]) => <div className="glass" key={k}><b>{v}</b>{k}</div>)}</div>
-    <Glide className="dock">{["Apps", "Editor", "Categories"].map(t => <button key={t} className={tab === t ? "on" : ""} onClick={() => t === "Editor" ? open() : setTab(t)}>{t === "Editor" ? (f.id ? "Edit app" : "Add app") : t}</button>)}</Glide>
+    <Glide className="dock">{["Apps", "Editor", "Categories", "AI rules"].map(t => <button key={t} className={tab === t ? "on" : ""} onClick={() => t === "Editor" ? open() : setTab(t)}>{t === "Editor" ? (f.id ? "Edit app" : "Add app") : t}</button>)}</Glide>
     {msg && <p className="glass toast" role="status">{msg}</p>}
 
     {tab === "Apps" && <div className="enter"><input placeholder="Search your apps" value={find} onChange={e => setFind(e.target.value)} />
@@ -120,6 +127,12 @@ export default function Admin() {
       {[["is_published", "Published"], ["is_featured", "Featured"]].map(([k, l]) => <label className="switch" key={k}>{l}<input type="checkbox" role="switch" checked={!!f[k]} onChange={e => set(k, e.target.checked)} /></label>)}
       <button disabled={!!busy}>{f.id ? "Save changes" : "Add app"}</button>
     </form>}
+
+    {tab === "AI rules" && <div className="glass panel enter">
+      <label>How should AI write descriptions?<textarea rows={10} value={rules} onChange={e => setRules(e.target.value)} /></label>
+      <small>Cracked or pirated apps are always refused.</small>
+      <button onClick={saveRules}>Save rules</button>
+    </div>}
 
     {tab === "Categories" && <div className="glass panel enter">
       <div className="search"><input placeholder="New category name" value={newCat} onChange={e => setNewCat(e.target.value)} /><button onClick={addCat}>Add category</button></div>
