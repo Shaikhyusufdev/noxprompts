@@ -65,3 +65,14 @@ h2{font-weight:600}
 .dock{flex-wrap:nowrap;overflow-x:auto}.dock>*{flex:none;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.veil,.ripple{display:none}}
 .toast{position:fixed;z-index:25;left:50%;translate:-50% 0;bottom:20px;width:min(92%,520px);background:#3b1d4ff5;text-align:center}.toast.glass{position:fixed;background:#3b1d4ff5}
+/* Mobile speed */
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:700px),(pointer:coarse){
+  .veil,.ripple,.glass::before,.bg b:nth-child(n+2){display:none!important}
+  .bg b,.enter,.box,.list li,.hero h1 span{animation:none!important}
+  .glass,.glass.search,nav.glass,.panel,.toast,.veil{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .glass{box-shadow:inset 0 1px 0 #ffffff30!important}
+  nav.glass{background:#17173af5}
+  .lens{transition:transform .2s,width .2s!important}
+  .card:active,.btn:active,button:active,.glide>a:active{opacity:.7;transform:scale(.97)}
+}
