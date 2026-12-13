@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import Glide from "@/components/Glide";
 export const dynamic = "force-dynamic";
 const sorts = { new: ["created_at", "Recently added"], top: ["downloads_count", "Most downloaded"], updated: ["updated_at", "Recently updated"] };
+const faq = [["What is NOX-MODS?", "An Android app store by NOXHUB for open-source mods and developer-approved apps."], ["How do I get mods here?", "Open an app page, tap Download APK, then open the file and allow installs from your browser when Android asks."], ["Are the files verified?", "Files are hosted externally and are not verified as malware-free. Check the developer before installing."]];
 export default async function Home({ searchParams }) {
   const { q = "", sort = "", cat = "" } = await searchParams;
   const [col, title] = sorts[sort] ?? sorts.new;
@@ -26,9 +27,12 @@ export default async function Home({ searchParams }) {
     <h2>{cat || title}</h2>
     {error && <p className="glass empty">Apps could not be loaded. Refresh in a moment.</p>}
     {!error && !data?.length && <p className="glass empty">No apps here yet. Try another category or search.</p>}
-    <ul className="list" key={`${cat}${sort}${q}`}>{data?.map((a, i) => <li key={a.id} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}><Link className="glass card" href={`/app/${a.slug}`}>
+    <ul className={sort === "top" ? "list ranked" : "list"} key={`${cat}${sort}${q}`}>{data?.map((a, i) => <li key={a.id} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}><Link className="glass card" href={`/app/${a.slug}`}>
       {a.icon_url ? <img src={a.icon_url} alt="" loading="lazy" /> : <i>{a.name[0]}</i>}
       <span><b>{a.name}</b><small>{a.short_description}</small><small>{a.category}, v{a.version}, {a.downloads_count} downloads</small>{a.is_featured && <em>Featured</em>}</span>
     </Link></li>)}</ul>
+    {!sort && !cat && !q && <section className="glass box faq"><h2>Get mods here</h2>{faq.map(([a, b]) => <details key={a}><summary>{a}</summary><p>{b}</p></details>)}
+      <a className="btn" href="/?sort=top">See top apps</a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([a, b]) => ({ "@type": "Question", name: a, acceptedAnswer: { "@type": "Answer", text: b } })) }) }} /></section>}
   </>);
 }

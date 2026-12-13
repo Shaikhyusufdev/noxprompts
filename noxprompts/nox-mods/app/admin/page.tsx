@@ -59,6 +59,30 @@ export default function Admin() {
     setMsg(error?.message ?? "App deleted"); load();
   }
   const input = (k: string, label: string, props: any = {}) => <label>{label}<input value={f[k] ?? ""} onChange={e => set(k, e.target.value)} {...props} /></label>;
+  const [busy, setBusy] = useState("");
+  async function upload(files: FileList | File[], k: "icon_url" | "screenshots") {
+    setBusy(k);
+    for (const file of Array.from(files)) {
+      const path = `${crypto.randomUUID()}.${file.type.split("/")[1]}`;
+      const { error } = await db.storage.from("images").upload(path, file);
+      if (error) { setMsg(error.message); break; }
+      const url = db.storage.from("images").getPublicUrl(path).data.publicUrl;
+      setF(p => ({ ...p, [k]: k === "icon_url" ? url : `${p.screenshots}\n${url}`.trim() }));
+    }
+    setBusy("");
+  }
+  const drop = (k: "icon_url" | "screenshots", label: string) => <label className="drop" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); upload(e.dataTransfer.files, k); }}>
+    {busy === k ? "Uploading…" : label}<input type="file" hidden accept="image/png,image/jpeg,image/webp" multiple={k === "screenshots"} onChange={e => { upload(e.target.files, k); e.target.value = ""; }} />
+    <span className="prev">{(f[k] ?? "").split(/\s+/).filter(Boolean).map(u => <span key={u}><img src={u} alt="" /><button type="button" aria-label="Remove image" onClick={e => { e.preventDefault(); set(k, f[k].split(/\s+/).filter(x => x !== u).join("\n")); }}>✕</button></span>)}</span></label>;
+  async function describe() {
+    if (!f.name || !f.short_description) return setMsg("Write the app name and short description first.");
+    setBusy("ai");
+    const { data } = await db.auth.getSession();
+    const r = await fetch("/api/describe", { method: "POST", headers: { Authorization: `Bearer ${data.session?.access_token}` }, body: JSON.stringify({ name: f.name, short: f.short_description }) });
+    const j = await r.json().catch(() => ({ error: "Could not generate. Try again." }));
+    if (j.text) set("full_description", j.text); else setMsg(j.error);
+    setBusy("");
+  }
   const open = (a?) => { setF(a ? { ...blank, ...Object.fromEntries(Object.entries(a).map(([k, v]) => [k, v ?? ""])), screenshots: a.screenshots?.join("\n") ?? "" } : blank); setTab("Editor"); };
 
   if (!user) return (<form className="glass panel login" onSubmit={login}><h2>Admin login</h2><input name="email" type="email" placeholder="Email" required /><input name="password" type="password" placeholder="Password" required /><button>Log in</button><p>{msg}</p></form>);
@@ -85,13 +109,14 @@ export default function Admin() {
       {input("developer", "Developer", { required: true, list: "devs" })}<datalist id="devs">{[...new Set(apps.map(a => a.developer))].map(d => <option key={d} value={d} />)}</datalist>
       <div className="two">{input("version", "Version", { required: true })}{input("file_size", "File size", { placeholder: "24 MB" })}</div>
       <label>Android requirement<select value={f.android_requirement} onChange={e => set("android_requirement", e.target.value)}>{[...new Set([f.android_requirement, ...androids])].map(v => <option key={v}>{v}</option>)}</select></label>
-      {input("icon_url", "Icon link (https)", { type: "url" })}
+      {drop("icon_url", "Drop the app logo here, or tap to choose")}
       {input("download_url", "APK download link (https)", { type: "url", required: true })}
       {input("short_description", "Short description", { required: true, maxLength: 160 })}
+      <button type="button" onClick={describe} disabled={busy === "ai"}>{busy === "ai" ? "Writing…" : "Write full description with AI"}</button>
       <label>Full description, features and what’s new<textarea rows={6} value={f.full_description} onChange={e => set("full_description", e.target.value)} /></label>
-      <label>Screenshot links, one per line<textarea rows={3} value={f.screenshots} onChange={e => set("screenshots", e.target.value)} /></label>
+      {drop("screenshots", "Drop screenshots here, or tap to choose")}
       {[["is_published", "Published"], ["is_featured", "Featured"]].map(([k, l]) => <label className="switch" key={k}>{l}<input type="checkbox" role="switch" checked={!!f[k]} onChange={e => set(k, e.target.checked)} /></label>)}
-      <button>{f.id ? "Save changes" : "Add app"}</button>
+      <button disabled={!!busy}>{f.id ? "Save changes" : "Add app"}</button>
     </form>}
 
     {tab === "Categories" && <div className="glass panel enter">
