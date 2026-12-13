@@ -3,26 +3,30 @@ import { db } from "@/lib/db";
 export const dynamic = "force-dynamic";
 const sorts = { new: ["created_at", "Recently added"], top: ["downloads_count", "Most downloaded"], updated: ["updated_at", "Recently updated"] };
 export default async function Home({ searchParams }) {
-  const { q = "", sort = "new", cat = "" } = await searchParams;
+  const { q = "", sort = "", cat = "" } = await searchParams;
   const [col, title] = sorts[sort] ?? sorts.new;
-  let query = db.from("applications").select("*").eq("is_published", true).order("is_featured", { ascending: false }).order(col, { ascending: false }).limit(48);
-  if (sort !== "new") query = db.from("applications").select("*").eq("is_published", true).order(col, { ascending: false }).limit(48);
+  let query = db.from("applications").select("*").eq("is_published", true);
+  if (!sort) query = query.order("is_featured", { ascending: false });
+  query = query.order(col, { ascending: false }).limit(48);
   const term = q.replace(/[^\p{L}\p{N} -]/gu, "");
   if (term) query = query.or(`name.ilike.%${term}%,developer.ilike.%${term}%,category.ilike.%${term}%`);
   if (cat) query = query.eq("category", cat);
-  const { data, error } = await query;
+  const [{ data, error }, { data: cats }] = await Promise.all([query, db.from("categories").select("name").order("created_at")]);
   return (<>
     <header><h1>Discover apps. Experience more.</h1>
       <p>Open-source and developer-approved Android apps, with new releases and updates in one place.</p>
-      <form><input name="q" defaultValue={q} placeholder="Search by app, developer or category" aria-label="Search apps" /><button>Search</button></form>
-      <div className="chips">{["Social", "Entertainment", "Productivity", "Photography", "Tools", "VPN & Security", "Gaming"].map(c => <Link key={c} href={`/?cat=${encodeURIComponent(c)}`} className={c === cat ? "on" : ""}>{c}</Link>)}</div>
+      <form className="glass search"><input name="q" defaultValue={q} placeholder="Search apps or developers" aria-label="Search apps" /><button>Search</button></form>
+      <div className="chips">
+        <Link href="/" scroll={false} className={!cat ? "on" : ""}>All apps</Link>
+        {cats?.map(c => <Link key={c.name} scroll={false} href={`/?cat=${encodeURIComponent(c.name)}`} className={c.name === cat ? "on" : ""}>{c.name}</Link>)}
+      </div>
     </header>
-    <h2>{title}</h2>
-    {error && <p>Apps could not be loaded. Refresh in a moment.</p>}
-    {!error && !data?.length && <p>No apps found. Try another search or category.</p>}
-    <ol className="list">{data?.map(a => <li key={a.id}><Link href={`/app/${a.slug}`}>
-      {a.icon_url ? <img src={a.icon_url} alt="" loading="lazy" /> : <i />}
-      <span><b>{a.name}</b>{a.is_featured && <em>Featured</em>}<small>{a.short_description}</small><small>{a.category}, version {a.version}, {a.downloads_count} downloads</small></span>
-    </Link></li>)}</ol>
+    <h2>{cat || title}</h2>
+    {error && <p className="glass empty">Apps could not be loaded. Refresh in a moment.</p>}
+    {!error && !data?.length && <p className="glass empty">No apps here yet. Try another category or search.</p>}
+    <ul className="list" key={`${cat}${sort}${q}`}>{data?.map((a, i) => <li key={a.id} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}><Link className="glass card" href={`/app/${a.slug}`}>
+      {a.icon_url ? <img src={a.icon_url} alt="" loading="lazy" /> : <i>{a.name[0]}</i>}
+      <span><b>{a.name}</b><small>{a.short_description}</small><small>{a.category}, v{a.version}, {a.downloads_count} downloads</small>{a.is_featured && <em>Featured</em>}</span>
+    </Link></li>)}</ul>
   </>);
 }

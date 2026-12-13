@@ -1,43 +1,101 @@
 "use client";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/db";
-const fields = ["name", "slug", "developer", "category", "version", "file_size", "android_requirement", "icon_url", "download_url", "short_description", "full_description", "screenshots"];
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const androids = ["Android 5.0+", "Android 6.0+", "Android 7.0+", "Android 8.0+", "Android 9+", "Android 10+", "Android 11+", "Android 12+", "Android 13+", "Android 14+"];
+const blank = { name: "", slug: "", developer: "", category: "", version: "1.0", file_size: "", android_requirement: "Android 8.0+", icon_url: "", download_url: "", short_description: "", full_description: "", screenshots: "", is_published: true, is_featured: false };
+
 export default function Admin() {
   const [user, setUser] = useState<any>(null);
   const [apps, setApps] = useState<any[]>([]);
-  const [edit, setEdit] = useState<any>({});
+  const [cats, setCats] = useState<string[]>([]);
+  const [tab, setTab] = useState("Apps");
+  const [f, setF] = useState<any>(blank);
   const [msg, setMsg] = useState("");
-  const load = async () => setApps((await db.from("applications").select("*").order("created_at", { ascending: false })).data ?? []);
+  const [newCat, setNewCat] = useState("");
+  const [find, setFind] = useState("");
+  const set = (k: string, v: any) => setF((p: any) => ({ ...p, [k]: v }));
+  async function load() {
+    const [a, c] = await Promise.all([db.from("applications").select("*").order("created_at", { ascending: false }), db.from("categories").select("name").order("created_at")]);
+    setApps(a.data ?? []); setCats(c.data?.map(x => x.name) ?? []);
+    if (c.error) setMsg("Run supabase/categories.sql in Supabase to enable categories.");
+  }
   useEffect(() => { db.auth.getSession().then(({ data }) => setUser(data.session?.user)); const s = db.auth.onAuthStateChange((_, x) => setUser(x?.user)); return () => s.data.subscription.unsubscribe(); }, []);
-  useEffect(() => { if (user) load(); }, [user]);
+  useEffect(() => { if (user) load(); }, [user?.id]);
+  useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(""), 5000); return () => clearTimeout(t); }, [msg]);
+
   async function login(e) {
-    e.preventDefault(); const f = new FormData(e.target);
-    const { error } = await db.auth.signInWithPassword({ email: String(f.get("email")), password: String(f.get("password")) });
+    e.preventDefault(); const d = new FormData(e.target);
+    const { error } = await db.auth.signInWithPassword({ email: String(d.get("email")), password: String(d.get("password")) });
     setMsg(error?.message ?? "");
   }
-  async function save(e) {
-    e.preventDefault(); const f: any = Object.fromEntries(new FormData(e.target));
-    const row = { ...f, slug: slugify(f.slug || f.name), icon_url: f.icon_url || null, screenshots: f.screenshots.split(/\s+/).filter(x => x.startsWith("https://")), is_published: !!f.is_published, is_featured: !!f.is_featured, updated_at: new Date().toISOString() };
-    const { error } = edit.id ? await db.from("applications").update(row).eq("id", edit.id).select().single() : await db.from("applications").insert(row).select().single();
-    setMsg(error ? error.message : "App saved");
-    if (!error) { setEdit({}); e.target.reset(); load(); }
+  async function addCat() {
+    const name = newCat.trim(); if (!name) return;
+    const { error } = await db.from("categories").insert({ name });
+    if (error) return setMsg(error.code === "23505" ? "That category already exists." : error.message);
+    setNewCat(""); set("category", name); setMsg("Category added"); load();
   }
+  async function removeCat(name: string) {
+    if (apps.some(a => a.category === name)) return setMsg("Move its apps to another category first.");
+    if (!window.confirm(`Delete category ${name}?`)) return;
+    const { error } = await db.from("categories").delete().eq("name", name);
+    setMsg(error?.message ?? "Category deleted"); load();
+  }
+  async function save(e) {
+    e.preventDefault();
+    if (!f.category) return setMsg("Select a category.");
+    const { id, created_at, downloads_count, ...rest } = f;
+    const row = { ...rest, slug: slugify(f.slug || f.name), icon_url: f.icon_url || null, screenshots: f.screenshots.split(/\s+/).filter(x => x.startsWith("https://")), updated_at: new Date().toISOString() };
+    const t = db.from("applications");
+    const { error } = await (id ? t.update(row).eq("id", id) : t.insert(row)).select().single();
+    if (error) return setMsg(error.message);
+    setMsg("App saved"); setF(blank); setTab("Apps"); load();
+  }
+  async function change(a, patch) { const { error } = await db.from("applications").update(patch).eq("id", a.id).select().single(); setMsg(error?.message ?? "Updated"); load(); }
   async function remove(a) {
     if (!window.confirm(`Delete ${a.name}?`)) return;
     const { error } = await db.from("applications").delete().eq("id", a.id);
-    setMsg(error?.message ?? "App deleted"); setEdit({}); load();
+    setMsg(error?.message ?? "App deleted"); load();
   }
-  if (!user) return (<form className="panel" onSubmit={login}><h1>Admin login</h1><input name="email" type="email" placeholder="Email" required /><input name="password" type="password" placeholder="Password" required /><button>Log in</button><p>{msg}</p></form>);
-  return (<>
-    <h1>Admin</h1><p>{apps.length} apps, {apps.filter(a => a.is_published).length} published, {apps.reduce((n, a) => n + a.downloads_count, 0)} downloads. <button onClick={() => db.auth.signOut()}>Log out</button></p>
-    <form className="panel" key={edit.id ?? "new"} onSubmit={save}>
-      {fields.map(k => { const label = k.replace(/_/g, " ") + (k === "screenshots" ? " (https links, one per line)" : ""); const value = k === "screenshots" ? edit[k]?.join("\n") : edit[k];
-        return <label key={k}>{label}{k === "full_description" || k === "screenshots" ? <textarea name={k} defaultValue={value ?? ""} rows={4} /> : <input name={k} defaultValue={value ?? ""} required={["name", "developer", "category", "version", "download_url", "short_description"].includes(k)} />}</label>; })}
-      <label><input type="checkbox" name="is_published" defaultChecked={edit.is_published} /> Published</label>
-      <label><input type="checkbox" name="is_featured" defaultChecked={edit.is_featured} /> Featured</label>
-      <button>{edit.id ? "Save changes" : "Add app"}</button>{edit.id && <button type="button" onClick={() => setEdit({})}>Cancel</button>}<p role="status">{msg}</p>
-    </form>
-    <ul>{apps.map(a => <li key={a.id}>{a.name} ({a.is_published ? "published" : "draft"}) <button onClick={() => { setEdit(a); scrollTo(0, 0); }}>Edit</button> <button onClick={() => remove(a)}>Delete</button></li>)}</ul>
-  </>);
+  const input = (k: string, label: string, props: any = {}) => <label>{label}<input value={f[k] ?? ""} onChange={e => set(k, e.target.value)} {...props} /></label>;
+  const open = (a?) => { setF(a ? { ...blank, ...Object.fromEntries(Object.entries(a).map(([k, v]) => [k, v ?? ""])), screenshots: a.screenshots?.join("\n") ?? "" } : blank); setTab("Editor"); };
+
+  if (!user) return (<form className="glass panel login" onSubmit={login}><h2>Admin login</h2><input name="email" type="email" placeholder="Email" required /><input name="password" type="password" placeholder="Password" required /><button>Log in</button><p>{msg}</p></form>);
+  return (<div className="admin">
+    <div className="bar"><h2>Admin</h2><button className="ghost" onClick={() => db.auth.signOut()}>Log out</button></div>
+    <div className="stats">{[["Apps", apps.length], ["Published", apps.filter(a => a.is_published).length], ["Drafts", apps.filter(a => !a.is_published).length], ["Downloads", apps.reduce((n, a) => n + a.downloads_count, 0)]].map(([k, v]) => <div className="glass" key={k}><b>{v}</b>{k}</div>)}</div>
+    <div className="chips">{["Apps", "Editor", "Categories"].map(t => <button key={t} className={tab === t ? "on" : ""} onClick={() => t === "Editor" ? open() : setTab(t)}>{t === "Editor" ? (f.id ? "Edit app" : "Add app") : t}</button>)}</div>
+    {msg && <p className="glass toast" role="status">{msg}</p>}
+
+    {tab === "Apps" && <div className="enter"><input placeholder="Search your apps" value={find} onChange={e => setFind(e.target.value)} />
+      {!apps.length && <p className="glass empty">No apps yet. Open “Add app” to publish your first one.</p>}
+      {apps.filter(a => a.name.toLowerCase().includes(find.toLowerCase())).map(a => <div className="glass row" key={a.id}>
+        <span><b>{a.name}</b><small>{a.category}, {a.downloads_count} downloads</small></span>
+        <button className={a.is_published ? "" : "ghost"} onClick={() => change(a, { is_published: !a.is_published })}>{a.is_published ? "Published" : "Draft"}</button>
+        <button className="ghost" onClick={() => change(a, { is_featured: !a.is_featured })}>{a.is_featured ? "★ Featured" : "☆ Feature"}</button>
+        <button className="ghost" onClick={() => open(a)}>Edit</button><button className="ghost danger" onClick={() => remove(a)}>Delete</button>
+      </div>)}</div>}
+
+    {tab === "Editor" && <form className="glass panel enter" onSubmit={save}>
+      {input("name", "App name", { required: true, onChange: e => setF(p => ({ ...p, name: e.target.value, slug: p.id ? p.slug : slugify(e.target.value) })) })}
+      {input("slug", "Page address (/app/…)")}
+      <fieldset><legend>Category</legend><div className="chips">{cats.map(c => <button type="button" key={c} className={f.category === c ? "on" : ""} aria-pressed={f.category === c} onClick={() => set("category", c)}>{c}</button>)}</div>
+        <div className="search"><input placeholder="New category name" value={newCat} onChange={e => setNewCat(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCat(); } }} /><button type="button" onClick={addCat}>Add category</button></div></fieldset>
+      {input("developer", "Developer", { required: true, list: "devs" })}<datalist id="devs">{[...new Set(apps.map(a => a.developer))].map(d => <option key={d} value={d} />)}</datalist>
+      <div className="two">{input("version", "Version", { required: true })}{input("file_size", "File size", { placeholder: "24 MB" })}</div>
+      <label>Android requirement<select value={f.android_requirement} onChange={e => set("android_requirement", e.target.value)}>{[...new Set([f.android_requirement, ...androids])].map(v => <option key={v}>{v}</option>)}</select></label>
+      {input("icon_url", "Icon link (https)", { type: "url" })}
+      {input("download_url", "APK download link (https)", { type: "url", required: true })}
+      {input("short_description", "Short description", { required: true, maxLength: 160 })}
+      <label>Full description, features and what’s new<textarea rows={6} value={f.full_description} onChange={e => set("full_description", e.target.value)} /></label>
+      <label>Screenshot links, one per line<textarea rows={3} value={f.screenshots} onChange={e => set("screenshots", e.target.value)} /></label>
+      {[["is_published", "Published"], ["is_featured", "Featured"]].map(([k, l]) => <label className="switch" key={k}>{l}<input type="checkbox" role="switch" checked={!!f[k]} onChange={e => set(k, e.target.checked)} /></label>)}
+      <button>{f.id ? "Save changes" : "Add app"}</button>
+    </form>}
+
+    {tab === "Categories" && <div className="glass panel enter">
+      <div className="search"><input placeholder="New category name" value={newCat} onChange={e => setNewCat(e.target.value)} /><button onClick={addCat}>Add category</button></div>
+      {cats.map(c => <div className="bar" key={c}><span>{c} ({apps.filter(a => a.category === c).length})</span><button className="ghost danger" onClick={() => removeCat(c)}>Delete</button></div>)}
+    </div>}
+  </div>);
 }
