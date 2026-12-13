@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import Glide from "@/components/Glide";
 export const dynamic = "force-dynamic";
 const sorts = { new: ["created_at", "Recently added"], top: ["downloads_count", "Most downloaded"], updated: ["updated_at", "Recently updated"] };
 export default async function Home({ searchParams }) {
@@ -13,13 +14,14 @@ export default async function Home({ searchParams }) {
   if (cat) query = query.eq("category", cat);
   const [{ data, error }, { data: cats }] = await Promise.all([query, db.from("categories").select("name").order("created_at")]);
   return (<>
-    <header><h1>Discover apps. Experience more.</h1>
+    <header><div className="hero"><h1><span>Discover apps.</span><span>Experience more.</span></h1>
       <p>Open-source and developer-approved Android apps, with new releases and updates in one place.</p>
       <form className="glass search"><input name="q" defaultValue={q} placeholder="Search apps or developers" aria-label="Search apps" /><button>Search</button></form>
-      <div className="chips">
+      </div>
+      <Glide className="dock glass">
         <Link href="/" scroll={false} className={!cat ? "on" : ""}>All apps</Link>
         {cats?.map(c => <Link key={c.name} scroll={false} href={`/?cat=${encodeURIComponent(c.name)}`} className={c.name === cat ? "on" : ""}>{c.name}</Link>)}
-      </div>
+      </Glide>
     </header>
     <h2>{cat || title}</h2>
     {error && <p className="glass empty">Apps could not be loaded. Refresh in a moment.</p>}

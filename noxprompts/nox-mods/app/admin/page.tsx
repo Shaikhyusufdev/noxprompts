@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/db";
+import Glide from "@/components/Glide";
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const androids = ["Android 5.0+", "Android 6.0+", "Android 7.0+", "Android 8.0+", "Android 9+", "Android 10+", "Android 11+", "Android 12+", "Android 13+", "Android 14+"];
 const blank = { name: "", slug: "", developer: "", category: "", version: "1.0", file_size: "", android_requirement: "Android 8.0+", icon_url: "", download_url: "", short_description: "", full_description: "", screenshots: "", is_published: true, is_featured: false };
@@ -64,7 +65,7 @@ export default function Admin() {
   return (<div className="admin">
     <div className="bar"><h2>Admin</h2><button className="ghost" onClick={() => db.auth.signOut()}>Log out</button></div>
     <div className="stats">{[["Apps", apps.length], ["Published", apps.filter(a => a.is_published).length], ["Drafts", apps.filter(a => !a.is_published).length], ["Downloads", apps.reduce((n, a) => n + a.downloads_count, 0)]].map(([k, v]) => <div className="glass" key={k}><b>{v}</b>{k}</div>)}</div>
-    <div className="chips">{["Apps", "Editor", "Categories"].map(t => <button key={t} className={tab === t ? "on" : ""} onClick={() => t === "Editor" ? open() : setTab(t)}>{t === "Editor" ? (f.id ? "Edit app" : "Add app") : t}</button>)}</div>
+    <Glide className="dock">{["Apps", "Editor", "Categories"].map(t => <button key={t} className={tab === t ? "on" : ""} onClick={() => t === "Editor" ? open() : setTab(t)}>{t === "Editor" ? (f.id ? "Edit app" : "Add app") : t}</button>)}</Glide>
     {msg && <p className="glass toast" role="status">{msg}</p>}
 
     {tab === "Apps" && <div className="enter"><input placeholder="Search your apps" value={find} onChange={e => setFind(e.target.value)} />
@@ -79,7 +80,7 @@ export default function Admin() {
     {tab === "Editor" && <form className="glass panel enter" onSubmit={save}>
       {input("name", "App name", { required: true, onChange: e => setF(p => ({ ...p, name: e.target.value, slug: p.id ? p.slug : slugify(e.target.value) })) })}
       {input("slug", "Page address (/app/…)")}
-      <fieldset><legend>Category</legend><div className="chips">{cats.map(c => <button type="button" key={c} className={f.category === c ? "on" : ""} aria-pressed={f.category === c} onClick={() => set("category", c)}>{c}</button>)}</div>
+      <fieldset><legend>Category</legend><Glide className="dock">{cats.map(c => <button type="button" key={c} className={f.category === c ? "on" : ""} aria-pressed={f.category === c} onClick={() => set("category", c)}>{c}</button>)}</Glide>
         <div className="search"><input placeholder="New category name" value={newCat} onChange={e => setNewCat(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCat(); } }} /><button type="button" onClick={addCat}>Add category</button></div></fieldset>
       {input("developer", "Developer", { required: true, list: "devs" })}<datalist id="devs">{[...new Set(apps.map(a => a.developer))].map(d => <option key={d} value={d} />)}</datalist>
       <div className="two">{input("version", "Version", { required: true })}{input("file_size", "File size", { placeholder: "24 MB" })}</div>
