@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yusuf Shaikh's Portfolio Who Represents Infinite Ideas 💭💡</title>
+<meta name="claude:search" content="A personal developer portfolio with a large condensed headline, swaying grass and stacking project cards. Visitors read about projects and tech specs and open GitHub, Instagram and LinkedIn links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:ital,wght@0,100..900;1,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Sevillana&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6e3d2;--ink:#440631;--hot:#e5124f;--card:#fdf2e8;--leaf:#7c8218;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#22041b;--ink:#f6e3d2;--card:#38092c;--leaf:#a5ad32}}
+:root[data-theme=dark]{--bg:#22041b;--ink:#f6e3d2;--card:#38092c;--leaf:#a5ad32}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+h1,h2,h3,.big{font-family:Grenze,Impact,sans-serif;text-transform:uppercase;line-height:.88}
+nav{display:flex;justify-content:space-between;padding:18px 5vw;font-weight:600}
+nav a{text-decoration:none;margin-left:20px}
+.hero{min-height:92vh;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8vh 5vw 0;overflow:hidden}
+h1{font-size:clamp(4.5rem,15vw,13rem)}
+h1 span{display:block}
+h1 i{display:block;font-style:normal;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+h1 span+span i{animation-delay:.15s}
+@keyframes rise{from{transform:translateY(105%)}}
+.hero p{margin-top:24px;max-width:46ch}
+#grass{position:absolute;bottom:0;left:0;width:100%;height:42%;pointer-events:none}
+#grass path{transform-box:fill-box;transform-origin:bottom;animation:sway 4s ease-in-out infinite alternate;fill:none;stroke:var(--leaf);stroke-linecap:round}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+#about{background:var(--ink);color:var(--bg);padding:18vh 6vw;text-align:center}
+#say{font-size:clamp(2.2rem,5.5vw,5rem);max-width:22ch;margin:auto;line-height:1}
+#say span{opacity:.2;transition:opacity .3s}#say span.on{opacity:1}
+section h2{font-size:clamp(3.5rem,9vw,8rem);text-align:center;padding:12vh 5vw 6vh}
+.stack{padding:0 5vw}
+.pro{position:sticky;top:calc(6vh + var(--i)*22px);min-height:70vh;margin-bottom:8vh;padding:clamp(24px,5vw,64px);border-radius:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-content:center;background:var(--c);color:var(--t)}
+.pro h3{font-size:clamp(3rem,7vw,6.5rem);margin-bottom:16px}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid}
+dt{font-weight:600}dd{text-align:right}
+.btn{display:inline-block;margin-top:24px;padding:12px 28px;border:2px solid;border-radius:99px;text-decoration:none;font-weight:600;transition:.25s}
+.btn:hover{background:var(--t);color:var(--c)}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:0 5vw 12vh}
+.social a{background:var(--card);border-radius:20px;padding:28px;text-decoration:none;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,background .3s,color .3s}
+.social a:hover{transform:translateY(-10px) rotate(-2deg);background:var(--hot);color:#fff}
+.social .big{font-size:3.2rem}
+footer{text-align:center;padding:30px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+ul{margin-top:18px;padding-left:20px}
+.more article{background:var(--card);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.more h3{font-size:2.4rem}.more small{margin-top:auto;font-weight:600}
+@media(max-width:700px),(max-height:600px){.pro{position:relative;top:0;min-height:0}}
+#load{position:fixed;inset:0;z-index:20;background:var(--hot);color:#fff;display:grid;place-items:center;font:22vw Grenze,cursive;transition:transform .8s cubic-bezier(.8,0,.2,1)}
+#load.done{transform:translateY(-101%)}
+#bar{position:fixed;top:env(safe-area-inset-top,0);left:0;height:5px;width:100%;background:var(--hot);transform-origin:left;transform:scaleX(0);z-index:9}
+#glow{position:fixed;width:340px;height:340px;left:-170px;top:-170px;border-radius:50%;background:radial-gradient(#e5124f40,transparent 70%);pointer-events:none;z-index:8;transform:translate(-500px,0)}
+h1 i{animation:none}h1 b{display:inline-block;white-space:pre;transition:transform .25s,color .25s}
+.go h1 b{animation:drop 1s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--d)*60ms)}
+body:not(.go) h1 b{opacity:0}h1 b:hover{color:var(--hot);transform:translateY(-12px) rotate(8deg)}
+@keyframes drop{from{opacity:0;transform:translateY(-120px) rotate(-30deg) scale(2)}}
+#type{font:700 clamp(1.8rem,4vw,3rem) Sevillana,cursive;color:var(--hot);min-height:1.6em;margin-top:12px}
+.tape{overflow:hidden;background:var(--hot);color:#fff;transform:rotate(-2deg) scale(1.03);padding:10px 0;white-space:nowrap;font:clamp(2rem,5vw,4rem) Grenze,cursive}
+.tape.alt{background:var(--leaf);transform:rotate(2deg) scale(1.03)}.tape div{width:max-content}
+.term{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,44px);background:#1a0314;color:#d8e86a;border-radius:16px;font:clamp(.9rem,2vw,1.15rem)/2.2 "JetBrains Mono",monospace}
+.term p{opacity:0;transform:translateX(-40px);transition:.6s}.term.in p{opacity:1;transform:none}
+.term p:nth-child(2){transition-delay:.3s}.term p:nth-child(3){transition-delay:.6s}.term p:nth-child(4){transition-delay:.9s}.term p:nth-child(5){transition-delay:1.2s}.term p:nth-child(6){transition-delay:1.5s}
+.stats{display:flex;justify-content:center;gap:12vw;padding:8vh 0;text-align:center}.stats b{display:block;font:6rem/1 Grenze,cursive;color:var(--hot)}
+.rv{opacity:0;translate:0 60px;transition:opacity .8s,translate .8s}.rv.in{opacity:1;translate:none}
+.pro{transition:transform .2s}.pro h3{font-family:Grenze,sans-serif}
+button{font:inherit;color:inherit;background:none;cursor:pointer}
+.rows{padding:0 5vw 12vh}.row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:2px solid;padding:22px 12px;text-align:left;background:linear-gradient(var(--hot),var(--hot)) left/0 100% no-repeat;transition:opacity .8s,translate .8s,background-size .4s,padding .4s,color .3s}
+.row .big{font-size:clamp(2.4rem,7vw,5.5rem)}.row:hover,.row:focus-visible{background-size:100% 100%;color:#fff;padding-left:40px}
+dialog{margin:auto;width:min(92vw,680px);max-height:85vh;border:3px solid var(--hot);border-radius:24px;padding:32px;background:var(--card);color:var(--ink)}
+dialog[open]{animation:pop .45s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}}
+dialog::backdrop{background:#1a0314cc;backdrop-filter:blur(6px)}dialog h3{font-size:3.5rem;margin-bottom:12px}
+section h2{font-family:Grenze,sans-serif;font-size:clamp(2.4rem,8vw,6.5rem)}
+section h2 b{display:inline-block;white-space:pre;transition:transform .7s cubic-bezier(.2,1.7,.4,1),opacity .5s;transition-delay:calc(var(--d)*45ms)}
+section h2:not(.in) b{opacity:0;transform:translateY(70px) rotate(25deg)}
+.pro h3,dialog h3{font-family:Grenze,sans-serif!important;font-size:clamp(1.9rem,5vw,4rem)!important;overflow-wrap:anywhere}
+.pro>*{transition:opacity .7s,transform .7s}.pro:not(.seen)>*{opacity:0;transform:translateX(-70px)}.pro:not(.seen)>dl{transform:translateX(70px)}
+#spin{position:absolute;right:4vw;top:2vh;width:clamp(84px,13vw,160px);fill:var(--hot);font:700 9px Grenze,sans-serif;animation:turn 12s linear infinite}@keyframes turn{to{rotate:360deg}}
+#giant{overflow:hidden;white-space:nowrap;font:clamp(3rem,11vw,9rem) Grenze,cursive;color:var(--hot)}#giant div{display:inline-block;animation:slide 16s linear infinite}@keyframes slide{to{transform:translateX(-50%)}}
+.bit{position:fixed;z-index:30;pointer-events:none;color:var(--hot);font-size:22px;translate:-50% -50%}
+.ring{width:20px;height:20px;border:3px solid var(--hot);border-radius:50%}
+.btn,.row,.social a{-webkit-tap-highlight-color:transparent}.btn:active,.row:active,.social a:active{scale:.95}
+.social a .big{overflow-wrap:anywhere}
+@media(max-width:700px){nav{flex-wrap:wrap;gap:8px;font-size:15px}nav a{margin:0 16px 0 0}h1{font-size:23vw}
+.hero{min-height:88vh;padding-top:120px}#spin{top:6px}.stack{padding:0 4vw}.pro{top:0;padding:26px 20px;margin-bottom:24px}
+.term{margin:0 4vw}.social{grid-template-columns:1fr}.social a{min-height:150px}.row .big{font-size:13vw}dialog{padding:22px}}
+@media(prefers-reduced-motion:reduce){section h2 b,.pro>*{opacity:1!important;transform:none!important}}
+h1,h2,h3,.big,#giant,#load,.tape{font-weight:900}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7;opacity:.55}
+h1 span+span{color:var(--hot)}.go h1 span+span b{animation:drop 1s cubic-bezier(.2,1.6,.4,1) both,wave 2.4s ease-in-out 2s infinite;animation-delay:calc(var(--d)*60ms),calc(var(--d)*90ms + 2s)}
+@keyframes wave{50%{translate:0 -.08em}}
+#about{background:linear-gradient(120deg,var(--ink),#8a0f55,var(--ink));background-size:300% 300%;animation:flow 9s ease infinite alternate}@keyframes flow{to{background-position:100% 100%}}
+.pro,.social a{overflow:hidden}.pro{isolation:isolate}.pro::after,.social a::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff40 50%,transparent 60%);translate:-100% 0;animation:shine 5s ease-in-out infinite;pointer-events:none}.social a{position:relative}@keyframes shine{60%,100%{translate:100% 0}}
+.btn{animation:beat 2.2s ease-in-out infinite}@keyframes beat{50%{box-shadow:0 0 0 8px #e5124f30}}
+.term p:last-child::after{content:"▋";animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.row em{flex:1;min-width:200px;font-size:1.05rem}
+dialog[open] li{animation:in .5s both}dialog li:nth-child(even){animation-delay:.15s!important}dialog p{margin-bottom:10px}@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;width:52px;height:52px;border:0;border-radius:50%;background:var(--hot);color:#fff;font-size:24px;scale:0;transition:scale .3s}#up.on{scale:1}
+.social{grid-template-columns:repeat(6,1fr)}.social a{grid-column:span 2;gap:18px}.social a:nth-child(n+4){grid-column:span 3}
+@media(max-width:900px){.social{grid-template-columns:repeat(2,1fr)}.social a,.social a:nth-child(n+4){grid-column:auto}.social a:last-child{grid-column:1/-1}}
+@media(max-width:560px){.social{grid-template-columns:1fr}}
+.social .big{font-size:clamp(2.2rem,4vw,3.6rem)}
+.btn,.social a>span:last-child{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;align-self:flex-start;padding:8px 8px 8px 24px;border:2px solid #1a0314;border-radius:99px;background:linear-gradient(90deg,#ffd166,#ff6b6b,#ffd166);background-size:200% 100%;color:#1a0314;font-weight:700;box-shadow:5px 5px 0 #1a0314;animation:none;transition:translate .2s,box-shadow .2s,background-position .5s}
+.btn::after,.social a>span:last-child::after{content:"➜";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1a0314;color:#fff;transition:rotate .3s}
+.btn:hover,.social a:hover>span:last-child{background-color:transparent;background-position:100% 0;color:#1a0314;translate:-2px -2px;box-shadow:8px 8px 0 #1a0314}
+.btn:hover::after,.social a:hover>span:last-child::after{rotate:-45deg}.btn:active{translate:5px 5px;box-shadow:0 0 0 #1a0314}
+.wave{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;pointer-events:none;animation:wv .6s ease-out forwards}@keyframes wv{to{scale:18;opacity:0}}
+.jelly{animation:jelly .5s!important}@keyframes jelly{30%{scale:1.08 .9}60%{scale:.95 1.05}}
+.tape,#giant,section h2,#say{filter:blur(var(--mb,0px))}
+section h2 b{transition:transform .7s cubic-bezier(.2,1.7,.4,1),opacity .5s,filter .7s}section h2:not(.in) b{filter:blur(14px)}
+.pro>*{transition:opacity .7s,transform .7s,filter .7s}.pro:not(.seen)>*{filter:blur(12px)}
+@media(prefers-reduced-motion:reduce){section h2 b,.pro>*{filter:none!important}}
+.pro,.row,.social a,.term{border:3px solid #1a0314;box-shadow:10px 10px 0 #1a0314}
+.pro::before,.row::before,.social a::before{content:"";position:absolute;z-index:-1;right:-70px;top:-70px;width:240px;height:240px;border-radius:38% 62% 55% 45%;background:radial-gradient(#ffffff80 2px,transparent 3px) 0 0/16px 16px,#ffffff26;animation:turn 18s linear infinite}
+.pro h3::before{content:attr(data-icon);display:grid;place-items:center;width:84px;height:84px;margin-bottom:18px;font-size:42px;background:#fff;border:3px solid #1a0314;border-radius:24px;box-shadow:6px 6px 0 #1a0314;rotate:-8deg}
+.pro dl{background:#ffffff2b;border:2px dashed;border-radius:20px;padding:8px 20px;align-self:start}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px}
+.row,.row:hover,.row:focus-visible{position:relative;overflow:hidden;isolation:isolate;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:14px;padding:26px;border-radius:26px;color:#1a0314;background:var(--g)}
+.row{transition:opacity .8s,translate .8s,transform .3s,box-shadow .3s}.row:hover{transform:translate(-4px,-6px) rotate(-1deg);box-shadow:16px 18px 0 #1a0314}
+.row::after{content:attr(data-icon);order:-1;display:grid;place-items:center;width:70px;height:70px;font-size:34px;background:#fff;border:3px solid #1a0314;border-radius:50%}
+.row .big{font-size:2.3rem;overflow-wrap:anywhere}.row em{flex:none;min-width:0}.row small{margin-top:auto;padding:4px 14px;border-radius:99px;background:#1a0314;color:#fff;font-weight:700}
+.row:nth-child(6n+1),.social a:nth-child(1){--g:linear-gradient(135deg,#ffd166,#ff9f68)}
+.row:nth-child(6n+2),.social a:nth-child(2){--g:linear-gradient(135deg,#b8f2c9,#6fd6c4)}
+.row:nth-child(6n+3),.social a:nth-child(3){--g:linear-gradient(135deg,#d9c2ff,#a99bff)}
+.row:nth-child(6n+4),.social a:nth-child(4){--g:linear-gradient(135deg,#ffc2d9,#ff85ad)}
+.row:nth-child(6n+5),.social a:nth-child(5){--g:linear-gradient(135deg,#bfe6ff,#7fbfff)}
+.row:nth-child(6n){--g:linear-gradient(135deg,#eaf58c,#c3d94e)}
+.social a,.social a:hover{isolation:isolate;background:var(--g);color:#1a0314}
+.term{border-top-width:34px;position:relative}.term::before{content:"● ● ●";position:absolute;top:-30px;left:18px;color:#ff6b6b;font-size:14px}
+dialog{box-shadow:12px 12px 0 var(--hot);border-width:4px}
+.pro h3::before,.row::after{content:none}
+.ico{flex:none;display:grid;place-items:center;width:68px;height:68px;border-radius:20px;background:#1a0314;color:#fff;box-shadow:inset 0 1px 0 #ffffff40,0 10px 22px #1a031440;transition:rotate .4s,scale .4s}
+.ico svg{width:32px;height:32px;stroke-width:1.75}.pro .ico{margin-bottom:20px;background:#fff;color:#1a0314}
+.pro:hover .ico,.row:hover .ico,.social a:hover .ico{rotate:-8deg;scale:1.1}
+.social a>span.ico{padding:0}
+</style>
+</head>
+<body>
+<div id="load"><b id="pct">0</b></div><div id="bar"></div><div id="glow"></div>
+<dialog id="dlg"></dialog>
+<nav><strong class="nm"></strong><div><a href="#work">Projects</a><a href="#connect">Contact</a></div></nav>
+<canvas id="sky" aria-hidden="true"></canvas><button id="up" aria-label="Back to top">↑</button>
+<header class="hero"><svg id="spin" viewBox="0 0 100 100" aria-hidden="true"><path id="o" d="M50 12a38 38 0 1 1-.1 0" fill="none"/><text><textPath href="#o" textLength="236">SCROLL DOWN ✦ TAP ANYWHERE ✦</textPath></text></svg>
+<h1><span><i>Code with</i></span><span><i>instinct</i></span></h1>
+<div id="type"></div><p id="intro"></p>
+<svg id="grass" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+</header>
+<div class="tape" aria-hidden="true"><div data-v="1"></div></div>
+<section id="me"><h2>About me</h2>
+<div class="term rv"><p>🚀 Developer from Mars.</p><p>🌱 Currently learning Flutter, Python &amp; Java.</p><p>💻 Interested in Full Stack Development.</p><p>🐧 Linux &amp; Open Source enthusiast.</p><p>⚡ Hobbies: Gaming, Coding, Exploring Technology, Fucking With Codes.</p><p>🔥 Errors are my best compiler; my brain works during runtime crashes.</p></div></section>
+<div class="tape alt" aria-hidden="true"><div data-v="-1"></div></div>
+<div id="about"><p id="say" class="big"></p></div>
+<section id="work"><h2>My projects</h2><div class="stack" id="list"></div></section>
+<section><h2>More work</h2><div class="rows" id="more"></div></section>
+<section id="connect"><h2>Find me</h2><div class="social" id="soc"></div></section>
+<div id="giant" aria-hidden="true"><div>LET’S BUILD TOGETHER ✺ LET’S BUILD TOGETHER ✺ </div></div>
+<footer class="nm"></footer>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+/* Edit your details here */
+const ME={
+name:"Yusuf Shaikh",
+intro:"Founder of NOX STUDIO. I build Android apps, WhatsApp and Telegram bots, and web tools.",
+about:"I make practical products for the Indian market across FinTech, HealthTech, EdTech and Gaming. Available for freelance work and collaborations.",
+projects:[{"title": "NOXFLIX", "desc": "An ad-free streaming app for movies and series.", "specs": {"Platform": "Android app", "Category": "Streaming"}, "feats": ["Movies and series", "No ads", "Free to use"]}, {"title": "AIR SCROLLER", "desc": "Scroll reels and shorts without touching the screen.", "specs": {"Platform": "Mobile app", "Category": "Touch-free control"}, "feats": ["Finger detection", "Scroll up and down", "Works for Reels and Shorts"]}, {"title": "ICALLER NOX", "desc": "A simple, private, ad-free calling and chat app.", "specs": {"Platform": "Mobile app", "Category": "Calling and messaging"}, "feats": ["End-to-end encryption", "Connect by username", "Accept and block"]}, {"title": "AUTH NOX", "desc": "An authenticator for two-step verification codes.", "specs": {"Platform": "Mobile app", "Category": "Security"}, "feats": ["QR scan and upload", "Manual key entry", "Email or nickname labels"]}, {"title": "NOX-ESPORT", "desc": "Tournaments for Free Fire, BGMI, COD and more.", "specs": {"Platform": "Android", "Category": "Gaming"}, "feats": ["Integrated payments", "Wallet and redeem codes", "Room IDs, prizes, leaderboard", "Admin panel"]}, {"title": "YT NOX", "desc": "An ad-free YouTube client built on NewPipe technology.", "specs": {"Platform": "Android", "Category": "Media"}, "feats": ["No ads", "Background play", "Picture-in-Picture", "Built on NewPipe"]}, {"title": "GROUP MANAGER BOT", "desc": "Manages and chats in multiple Telegram groups.", "specs": {"Platform": "Telegram bot", "Category": "Community"}, "feats": ["Multi-group chat", "Group management", "Admin panel"]}, {"title": "FRIEND CHAT BOT", "desc": "A bot that chats with users like a friend.", "specs": {"Platform": "Telegram bot", "Category": "Chat companion"}, "feats": ["Natural conversation", "Chat only", "Admin panel"]}, {"title": "POST MANAGER BOT", "desc": "Edits and publishes channel and group posts for you.", "specs": {"Platform": "Telegram bot", "Category": "Publishing"}, "feats": ["Post editing", "Posting on your behalf", "Admin panel"]}, {"title": "NOXFLIX WEB", "desc": "The website version of NOXFLIX.", "specs": {"Platform": "Website", "Category": "Multi-streaming"}, "feats": ["Streaming in the browser", "Movies and series"]}],
+more:[{"title": "NOXLOAD", "desc": "A private, fast, local video downloader.", "specs": {"Tech": "Desktop/Web"}, "feats": ["Paste a link and pick quality", "144p to 4K", "MP3 audio extraction", "YouTube, Instagram, X, Facebook and 1000+ sites", "Live progress and speed", "Video preview and auto rename", "Local processing, dark UI"]}, {"title": "NOX-PAY", "desc": "Voice payment alerts for shopkeepers.", "specs": {"Tech": "Android, Firebase, UPI, SQLite"}, "feats": ["30+ UPI apps", "Hindi and English announcements", "SMS and notification detection", "Duplicate guard", "PIN and fingerprint lock", "Earnings widget", "UPI QR generator", "Rs.25/month plan and admin panel"]}, {"title": "NOX FIND BOT", "desc": "A movie search and delivery bot.", "specs": {"Tech": "Telegram, Pyrogram, MongoDB Atlas"}, "feats": ["Smart search", "480p to 4K selection", "7-day trial", "UPI and screenshot verification", "Redeem codes", "Force-join channels", "Movie requests", "Admin stats and broadcasts", "Token plans, auto-delete"]}, {"title": "NOX-CARE", "desc": "A healthcare app for patients, clinics and admins.", "specs": {"Tech": "Flutter, Supabase"}, "feats": ["3 user roles", "Clinic search, city filter, ratings", "Appointment booking and status", "Doctor schedules", "Admin approvals", "4 languages", "PWA and auto cleanup"]}, {"title": "NOX-DHANDHA", "desc": "A digital ledger for small shopkeepers.", "specs": {"Tech": "Web/PWA, Supabase"}, "feats": ["Quick sales entry", "Month-wise view", "PDF and Excel export", "WhatsApp sharing", "Admin panel and announcements", "Reminders", "Offline mode with sync"]}, {"title": "TUITION MANAGER", "desc": "Fee management for tuition teachers.", "specs": {"Tech": "Android"}, "feats": ["Automatic fees from joining date", "Monthly due/paid toggle", "Extra charges", "Partial and advance payments", "WhatsApp reminders", "PDF bills", "JSON backup and restore"]}, {"title": "DOCTOR BOT", "desc": "A 24/7 appointment bot for clinics.", "specs": {"Tech": "WhatsApp bot"}, "feats": ["One-word booking", "Automatic token number", "Hindi and English", "Admin commands", "Broadcasts", "Multiple admins", "7-day auto cleanup"]}, {"title": "NOX-VAULT", "desc": "App lock and media vault.", "specs": {"Tech": "Android"}, "feats": ["PIN, pattern, fingerprint", "Hidden photo and video folders", "Calculator or notes disguise", "Intruder selfie and logs", "Vault camera", "Secret dialer unlock"]}, {"title": "NOX-TEMP", "desc": "A disposable temporary email app.", "specs": {"Tech": "Kotlin, Node.js, Supabase, Cloudflare"}, "feats": ["Custom domains", "15-second auto-refresh", "OTP detection and copy", "10-minute expiry", "Gmail IMAP backend", "Rate-limited partner API", "Session persistence"]}, {"title": "NOX-FIND", "desc": "Family device tracking and remote control.", "specs": {"Tech": "Android, FCM"}, "feats": ["Real-time tracking", "Remote commands", "Heartbeat notification", "Active/inactive status", "Push token sync", "Sent, received, executed states", "Admin panel"]}],
+social:[
+["GitHub","@Shaikhyusufdev","https://github.com/Shaikhyusufdev"],
+["NOX Studio","Studio repository","https://github.com/Shaikhyusufdev/NOX-STUDIO"],
+["apknox","apknox.online","https://apknox.online/"],
+["nox4clip","nox4clip.in","https://nox4clip.in/"],
+["noxwinex","noxwinex.store","https://noxwinex.store/"]]};
+
+const LONG={"NOXFLIX": "The flagship of NOX STUDIO. It brings movies and series into one clean, ad-free app, so finding something to watch and pressing play takes only a few taps.", "AIR SCROLLER": "Made for moments when your hands are busy, wet or messy. Move your finger in the air and the feed moves with it, so you can keep watching reels and shorts without touching the screen.", "ICALLER NOX": "Calling and messaging in one place, without advertising in the way. People find each other by username, and you decide who reaches you by accepting or blocking them.", "AUTH NOX": "Keeps your two-step verification codes in one organised place. Scan or upload a QR code, or type the key by hand, then label each account with an email or nickname.", "NOX-ESPORT": "A home for mobile gamers who want organised competition, with a focus on Free Fire. Players join tournaments, pay inside the app and follow results, while admins run everything from one panel.", "YT NOX": "A calmer way to watch YouTube, built on NewPipe technology. It removes ad interruptions and lets videos keep playing while you use other apps.", "GROUP MANAGER BOT": "One bot to look after several Telegram communities. It chats with members and helps with group management, with an admin panel to keep control.", "FRIEND CHAT BOT": "A conversation partner that lives inside Telegram. It is built purely for chatting in a warm, friendly style, and is managed through an admin panel.", "POST MANAGER BOT": "A publishing assistant for channel and group owners. It edits and posts content on your behalf, saving the time spent on repetitive updates.", "NOXFLIX WEB": "The NOXFLIX experience in a browser. Open the site and watch movies and series without installing an app.", "NOXLOAD": "A downloader that does its work on your own machine. Paste a link, preview the video, choose a quality or audio only, and watch the progress live.", "NOX-PAY": "Busy shopkeepers cannot check the phone after every sale. NOX-PAY announces incoming payments aloud, so they can keep serving customers.", "NOX FIND BOT": "Turns a Telegram chat into a searchable movie library, with quality options, a token system and tools for the admin to manage users.", "NOX-CARE": "Connects patients with clinics. Patients search and book, clinics manage doctors and schedules, and admins approve and oversee the platform.", "NOX-DHANDHA": "Replaces the paper notebook for small businesses. Record daily sales quickly, review each month and share clear reports.", "TUITION MANAGER": "Takes the awkwardness out of chasing fees. It tracks who has paid, prepares reminders and produces neat PDF bills.", "DOCTOR BOT": "Lets patients book a clinic visit from WhatsApp with a single word and receive a token number right away, at any hour.", "NOX-VAULT": "A private space on your phone. Lock apps, hide photos and videos, and see who tried to break in.", "NOX-TEMP": "A short-lived inbox for sign-ups you do not want in your real email. Messages arrive live and verification codes are easy to copy.", "NOX-FIND": "Helps families keep track of their own devices, with location updates, remote commands and clear delivery status."};
+[...ME.projects,...ME.more].forEach(p=>p.long=LONG[p.title]);
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.nm').forEach(e=>e.textContent=ME.name);
+$('#intro').textContent=ME.intro;
+$('#say').innerHTML=ME.about.split(' ').map(w=>`<span>${w} </span>`).join('');
+const C=[['#e5124f','#fff'],['#cdd65a','#2c0420'],['#5b1a6e','#fbe9da']];
+$('#list').innerHTML=ME.projects.map((p,i)=>`<article class="pro" style="--i:${i%4};--c:${C[i%3][0]};--t:${C[i%3][1]}">
+<div><h3>${p.title}</h3><p><strong>${p.desc}</strong></p><p>${p.long}</p><ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul><button class="btn" data-p="${i}">Full details</button></div>
+<dl>${Object.entries(p.specs).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></article>`).join('');
+$('#more').innerHTML=ME.more.map((p,i)=>`<button class="row rv" data-p="${ME.projects.length+i}"><span class="big">${p.title}</span><em>${p.desc}</em><small>${p.specs.Tech}</small></button>`).join('');
+$('#soc').innerHTML=ME.social.map(([n,u,l])=>`<a href="${l}" target="_blank" rel="noopener"><span class="big">${n}</span><span>${u}</span></a>`).join('');
+
+let g='';
+for(let i=0;i<70;i++){
+ const x=i<35?Math.random()*260:740+Math.random()*260,h=80+Math.random()*200,b=Math.random()*80-40;
+ g+=`<path d="M${x} 300Q${x} ${300-h*.6} ${x+b} ${300-h}" stroke-width="${2+Math.random()*3}" style="animation-delay:-${Math.random()*4}s"/>`;
+}
+$('#grass').innerHTML=g;
+
+const words=[...document.querySelectorAll('#say span')];
+function onScroll(){
+ const r=$('#say').getBoundingClientRect();
+ const p=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);
+ words.forEach((w,i)=>w.classList.toggle('on',i<p*words.length));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let d=0;document.querySelectorAll('h1 i').forEach(e=>e.innerHTML=[...e.textContent].map(c=>`<b style="--d:${d++}">${c}</b>`).join(''));
+let n=calm?99:0;const t=setInterval(()=>{n=Math.min(100,n+4);$('#pct').textContent=n;if(n==100){clearInterval(t);$('#load').classList.add('done');document.body.classList.add('go')}},40);
+const roles=['Android app developer','Bot builder','Full stack learner','Linux enthusiast'];let r=0,c=0,back=false;
+(function type(){const w=roles[r];c+=back?-1:1;$('#type').textContent=w.slice(0,c)+'|';let ms=back?40:90;
+if(c==w.length){back=true;ms=1400}else if(c==0){back=false;r=(r+1)%roles.length}setTimeout(type,ms)})();
+const tapes=[...document.querySelectorAll('.tape div')];
+tapes.forEach(e=>e.textContent='ANDROID ✦ FLUTTER ✦ PYTHON ✦ JAVA ✦ LINUX ✦ OPEN SOURCE ✦ '.repeat(4));
+function fx(){const max=document.documentElement.scrollHeight-innerHeight;$('#bar').style.transform=`scaleX(${scrollY/max})`;
+if(calm)return;tapes.forEach(e=>e.style.transform=`translateX(${e.dataset.v>0?-scrollY*.4:-1500+scrollY*.4}px)`);
+$('#grass').style.transform=`scaleY(${1+scrollY/1200})`;$('#grass').style.transformOrigin='bottom'}
+addEventListener('scroll',fx,{passive:true});fx();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');io.unobserve(x.target);
+x.target.querySelectorAll('[data-n]').forEach(b=>{let v=0;const k=setInterval(()=>{b.textContent=++v;if(v>=b.dataset.n)clearInterval(k)},60)})}),{threshold:.15});
+document.querySelectorAll('.rv,section h2').forEach(e=>{e.classList.add('rv');io.observe(e)});
+if(!calm&&matchMedia('(hover:hover)').matches){
+addEventListener('pointermove',e=>$('#glow').style.transform=`translate(${e.clientX}px,${e.clientY}px)`);
+document.querySelectorAll('.pro').forEach(p=>{p.onpointermove=e=>{const b=p.getBoundingClientRect();p.style.transform=`perspective(1200px) rotateY(${(e.clientX-b.left)/b.width*6-3}deg) rotateX(${3-(e.clientY-b.top)/b.height*6}deg)`};p.onpointerleave=()=>p.style.transform=''})}
+const see=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add(x.target.matches('.pro')?'seen':'in');const t=x.target.querySelector('h3,.big');if(t)scramble(t);see.unobserve(x.target)}),{threshold:.2});
+const all=ME.projects.concat(ME.more),dlg=$('#dlg');
+addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=all[b.dataset.p];
+dlg.innerHTML=`<h3>${p.title}</h3><p><strong>${p.desc}</strong></p><p>${p.long}</p><dl>${Object.entries(p.specs).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><ul>${p.feats.map(x=>`<li>${x}</li>`).join('')}</ul><form method="dialog"><button class="btn">Close</button></form>`;dlg.showModal()});
+dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
+
+document.querySelectorAll('section h2').forEach(h=>{h.classList.remove('rv','in');h.innerHTML=[...h.textContent].map((c,i)=>`<b style="--d:${i}">${c}</b>`).join('');see.observe(h)});
+function scramble(el){if(calm||el.busy)return;el.busy=1;const w=el.textContent,set='ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*';let i=0;
+const k=setInterval(()=>{el.textContent=[...w].map((c,j)=>j<i||c==' '?c:set[Math.random()*set.length|0]).join('');i+=.5;if(i>w.length){clearInterval(k);el.textContent=w;el.busy=0}},30)}
+document.querySelectorAll('.pro,.row').forEach(e=>see.observe(e));
+document.querySelectorAll('.row,.social a').forEach(e=>{e.addEventListener('pointerenter',()=>scramble(e.querySelector('.big')))});
+function fly(x,y,cls,txt,dx,dy,sc){const e=document.createElement('i');e.className='bit '+cls;e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);
+e.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(${dx*3}deg)`,opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>e.remove()}
+addEventListener('pointerdown',e=>{if(calm)return;fly(e.clientX,e.clientY,'ring','',0,0,5);
+for(let i=0;i<8;i++){const a=i*Math.PI/4;fly(e.clientX,e.clientY,'','✦✺●'[i%3],Math.cos(a)*80,Math.sin(a)*80,.3)}});
+let last=scrollY,v=0;const tx=document.querySelector('#say');
+if(!calm)(function loop(){v+=((scrollY-last)-v)*.1;last=scrollY;tx.style.transform=`skewY(${Math.max(-4,Math.min(4,v*.15))}deg)`;requestAnimationFrame(loop)})();
+
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,px=-999,py=-999;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener('resize',size);
+['pointermove','pointerdown'].forEach(n=>addEventListener(n,e=>{px=e.clientX;py=e.clientY}));
+const dots=Array.from({length:innerWidth<700?30:70},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.2+Math.random()*.7}));
+if(!calm)(function draw(){cx.clearRect(0,0,W,H);cx.fillStyle='#e5124f';dots.forEach(o=>{o.y-=o.s;o.x+=Math.sin(o.y/60)*.4;const dx=o.x-px,dy=o.y-py,q=Math.hypot(dx,dy);if(q<120&&q){o.x+=dx/q*3;o.y+=dy/q*3}if(o.y<0){o.y=H;o.x=Math.random()*W}cx.beginPath();cx.arc(o.x,o.y,o.r,0,7);cx.fill()});requestAnimationFrame(draw)})();
+const up=$('#up');up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>{up.classList.toggle('on',scrollY>600);if(!calm){const h=$('h1');h.style.translate=`0 ${Math.min(scrollY,900)*.25}px`;h.style.opacity=Math.max(0,1-scrollY/700)}},{passive:true});
+
+addEventListener('click',e=>{const b=e.target.closest('.btn,.row,.social a');if(!b||calm)return;
+const r=b.getBoundingClientRect(),w=document.createElement('i');w.className='wave';w.style.left=(e.clientX-r.left)+'px';w.style.top=(e.clientY-r.top)+'px';
+if(!b.matches('.btn'))b.style.position='relative',b.style.overflow='hidden';b.append(w);setTimeout(()=>w.remove(),600);
+b.classList.add('jelly');setTimeout(()=>b.classList.remove('jelly'),500)});
+let py2=scrollY,mb=0;if(!calm)(function blur(){mb+=(Math.min(6,Math.abs(scrollY-py2)*.15)-mb)*.2;py2=scrollY;document.documentElement.style.setProperty('--mb',(mb<.2?0:mb.toFixed(1))+'px');requestAnimationFrame(blur)})();
+
+const ICONS='clapperboard hand phone-call key-round trophy circle-play users message-circle square-pen globe download indian-rupee bot heart-pulse notebook-pen graduation-cap stethoscope shield-check mail map-pin'.split(' ');
+function badge(el,name){const b=document.createElement('span');b.className='ico';b.innerHTML=`<i data-lucide="${name}"></i>`;el.prepend(b)}
+document.querySelectorAll('.pro h3').forEach((h,i)=>badge(h.parentNode,ICONS[i]));
+document.querySelectorAll('.row').forEach(r=>badge(r,ICONS[r.dataset.p]));
+['code-xml','layers','globe','scissors','shopping-bag'].forEach((n,i)=>{const a=$('#soc').children[i];if(a)badge(a,n)});
+if(window.lucide)lucide.createIcons();
+</script>
+</body>
+</html>
